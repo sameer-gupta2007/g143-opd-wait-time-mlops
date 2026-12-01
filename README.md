@@ -1,12 +1,24 @@
-# G143 · MP007 · OPD Waiting Time
+# OPD Wait Time MLOps
 
-This public code sample covers distribution drift and the model promotion rule for an OPD wait-time estimator. It contains a Population Stability Index implementation and a gate that promotes a candidate model only when its mean absolute error improves by at least the configured percentage.
+G143 · MP007
 
-The tests use synthetic values. This sample is a partial project excerpt.
+This repository contains the data preparation, model definition, and monitoring modules from an outpatient wait-time estimation project for a fictional hospital in Lucknow.
 
-With Python 3.12:
+| File | Purpose |
+| --- | --- |
+| `src/mp007/schema.py` | Input feature names and regression target |
+| `src/mp007/data.py` | Audit checks, duplicate handling, unit correction, and category normalization |
+| `src/mp007/modeling.py` | Feature preprocessing, Ridge and gradient boosting, and predictions in minutes |
+| `src/mp007/monitoring.py` | Population Stability Index and the mean absolute error promotion rule |
+| `tests/` | Synthetic tests for cleaning, drift, and promotion |
 
-```shell
+## Run the tests
+
+Use Python 3.12 from the root of the repository.
+
+```sh
 python -m pip install -r requirements.txt
 python -m pytest -q
 ```
+
+This is a partial project repository. The data audit command requires the original assignment files and configuration. The training pipeline, API, model artifacts, and assignment data are outside the scope of this public repository.
