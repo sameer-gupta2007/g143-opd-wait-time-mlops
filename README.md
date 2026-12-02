@@ -100,3 +100,10 @@ A fresh training run reproduced all 250 predictions byte-for-byte. The 13 tests 
 | Sameer | Run the audit and training. Explain each cleaning step, the chronology, and the promotion decision. | DVC status, raw hash, MLflow runs and alias, findings, 250 predictions. |
 | Sagar | Exercise both endpoints, validate the two 422 limits, and verify the CI and deployment configurations. | Pytest results, JSON log, image smoke test, green GitHub Actions run after the push. |
 | Both | Confirm the official submission roster with faculty. Review the final push and use the shared repository link on individual forms. | Faculty-confirmed roster, contributions recorded accurately, and both submission confirmations. |
+
+
+## Dashboard demo walkthrough
+
+1. Start the service and open `http://127.0.0.1:8000/health`. A response of `{"status":"ok"}` confirms the champion model loaded.
+2. Open `http://127.0.0.1:8000/`, click **Load example**, then click **Calculate wait**. The bundled model should show an estimate of about **51 minutes** for the sample General visit in Annexe.
+3. Open `http://127.0.0.1:8000/docs` and submit the same sample to `POST /predict` with `lab_tests_pending` changed to `71`. Verify that the API responds with **422**. Set the value back to `15` and run the request again to show a successful prediction.
