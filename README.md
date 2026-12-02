@@ -22,7 +22,7 @@ On macOS or Linux, use `python3.12 -m venv .venv` and `.venv/bin/python`. The te
 
 ## Reproduce the pipeline
 
-Use the CSV files from the issued group bundle. Copy them byte-for-byte into `data/raw/` as `train.csv`, `later.csv`, and `holdout_features.csv`. If you have the local DVC cache, `dvc checkout` can restore them. This project uses local DVC storage. The public repository needs the three pointers and DVC config. The source CSVs and the original assignment documents stay local.
+Copy the original `train.csv` and `later.csv` from the issued group bundle into `data/raw/` without editing them, or run `dvc checkout` if the files are in your local DVC cache. Git tracks the two DVC pointers. The label-free `data/raw/holdout_features.csv` is included at the path listed in the handbook. The original assignment documents stay local.
 
 ```powershell
 .venv/Scripts/dvc.exe status
