@@ -19,7 +19,7 @@ jobs:
       - run: python -m pytest -q
       - name: Build the prediction image
         run: docker build -t mp007-api:1.0 .
-      - name: Smoke-test the packaged model
+      - name: Smoke-test the packaged model and dashboard
         run: |
           container=$(docker run --detach --publish 127.0.0.1:8000:8000 mp007-api:1.0)
           trap 'docker logs "$container"; docker rm --force "$container" >/dev/null' EXIT
@@ -37,6 +37,16 @@ jobs:
           )
           with httpx.Client(base_url="http://127.0.0.1:8000") as client:
               assert client.get("/health").json() == {"status": "ok"}
+
+              dashboard = client.get("/")
+              dashboard.raise_for_status()
+              assert 'id="prediction-form"' in dashboard.text
+              for asset in ("dashboard.css", "dashboard.js"):
+                  client.get(f"/static/{asset}").raise_for_status()
+              artwork = client.get("/static/lucknow-opd.webp")
+              artwork.raise_for_status()
+              assert artwork.headers["content-type"] == "image/webp"
+
               response = client.post("/predict", json=payload)
               response.raise_for_status()
               assert math.isfinite(response.json()["prediction"])
