@@ -1,0 +1,34 @@
+
+paths:
+  train: data/raw/train.csv
+  later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+  findings_template: findings.yaml
+  findings: reports/findings.yaml
+  predictions: predictions/holdout_predictions.csv
+  model: models/model.joblib
+  artifacts: mlartifacts
+
+tracking:
+  uri: sqlite:///mlflow.db
+  experiment: G143-MP007-OPD
+  registered_model: mp007-opd-wait
+
+model:
+  seed: 143
+  validation_fraction: 0.2
+  candidates:
+    - name: ridge
+      alpha: 1.0
+    - name: ridge
+      alpha: 10.0
+    - name: gradient_boosting
+      n_estimators: 160
+      max_depth: 2
+      learning_rate: 0.05
+  recent_sample_weight: 6.0
+
+monitoring:
+  bins: 10
+  fit_fraction: 0.7
+  min_improvement: 0.1

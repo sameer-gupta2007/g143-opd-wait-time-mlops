@@ -1,0 +1,45 @@
+on:
+  push:
+  pull_request:
+
+name: CI
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Build the prediction image
+        run: docker build -t mp007-api:1.0 .
+      - name: Smoke-test the packaged model
+        run: |
+          container=$(docker run --detach --publish 127.0.0.1:8000:8000 mp007-api:1.0)
+          trap 'docker logs "$container"; docker rm --force "$container" >/dev/null' EXIT
+
+          curl --fail --silent --show-error --max-time 2 --retry 20 --retry-delay 1 --retry-all-errors \
+            http://127.0.0.1:8000/health
+          python - <<'PY'
+          import math
+          import httpx
+
+          payload = dict(
+              patients_ahead=12, doctors_on_duty=4, arrival_hour=11,
+              avg_consult_min=2.0, lab_tests_pending=70, distance_km=3.1,
+              department="General", wing="Annexe",
+          )
+          with httpx.Client(base_url="http://127.0.0.1:8000") as client:
+              assert client.get("/health").json() == {"status": "ok"}
+              response = client.post("/predict", json=payload)
+              response.raise_for_status()
+              assert math.isfinite(response.json()["prediction"])
+              assert client.post("/predict", json={**payload, "lab_tests_pending": 71}).status_code == 422
+              assert client.post("/predict", json={**payload, "avg_consult_min": 1.9}).status_code == 422
+          PY

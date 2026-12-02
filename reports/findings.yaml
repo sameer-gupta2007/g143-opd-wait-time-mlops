@@ -1,0 +1,53 @@
+group_id: G143
+problem_id: MP007
+data_issues:
+  leaking_column:
+    present: false
+    column: null
+  unit_mixup:
+    present: true
+    column: distance_km
+    group_value: Old Wing
+    factor: 1000
+  sentinel_value:
+    present: false
+    column: null
+    value: null
+    count: null
+  duplicate_rows:
+    present: true
+    count: 35
+  stuck_sensor:
+    present: true
+    column: doctors_on_duty
+    start_date: '2026-04-19'
+    end_date: '2026-05-12'
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: true
+    column: department
+    true_levels: 3
+tracking:
+  experiment_name: G143-MP007-OPD
+  best_run_id: 8ba09bc4dfb94cf9ac14b8c852e412e5
+  registered_model_name: mp007-opd-wait
+  champion_version: 2
+monitoring:
+  psi:
+    patients_ahead: 0.03578744881523404
+    doctors_on_duty: 0.020723792086049665
+    arrival_hour: 0.023555647950967956
+    avg_consult_min: 0.019366188482109338
+    lab_tests_pending: 6.247554929411334
+    distance_km: 0.015126228409542369
+  most_drifted_feature: lab_tests_pending
+  mae_by_group:
+    Annexe: 7.094492149991778
+    New Wing: 6.279004025517764
+    Old Wing: 37.2946014370713
+  worst_served_group: Old Wing
+  mae_v1_on_check: 21.236514849154794
+  mae_v2_on_check: 6.637903519331632
+  decision: promote

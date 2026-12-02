@@ -1,4 +1,14 @@
+
 .venv/
 __pycache__/
 .pytest_cache/
 *.py[cod]
+*.egg-info/
+/data/*.csv
+/mlruns/
+/mlartifacts/
+/mlflow.db-*
+/GROUP.md
+/PROBLEM.md
+/STUDENT_HANDBOOK.md
+/.local-validation/

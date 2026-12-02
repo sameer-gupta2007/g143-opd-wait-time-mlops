@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e7">
+  <title>OPD Wait Estimator · Lucknow District Hospital</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="/" aria-label="Lucknow District Hospital home">
+      <span class="brand-mark" aria-hidden="true">✚</span>
+      <span>Lucknow District Hospital<small>OUTPATIENT DEPARTMENT</small></span>
+    </a>
+    <a class="docs" href="/docs">API docs <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> OUTPATIENT SERVICES</p>
+        <h1 id="page-title">How long<br> is the <em>wait?</em></h1>
+        <p>Get an estimated wait for your outpatient visit using the queue at the time your token was issued.</p>
+        <a class="hero-link" href="#estimator">Estimate a wait <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="hero-art" src="/static/lucknow-opd.webp" width="1536" height="1024" alt="Illustration of patients with tokens in a Lucknow hospital waiting room">
+    </section>
+
+    <div class="workspace" id="estimator">
+      <section class="intake" aria-labelledby="intake-title">
+        <div class="intake-heading">
+          <div><h2 id="intake-title">Visit details</h2><p>Enter queue and visit information.</p></div>
+          <button class="example" type="button" id="example">Load example</button>
+        </div>
+        <form id="prediction-form">
+          <div class="fields">
+            <label>Department<select name="department" required><option value="">Select department</option><option>General</option><option>Paediatrics</option><option>Orthopaedics</option></select></label>
+            <label>Hospital wing<select name="wing" required><option value="">Select wing</option><option>Old Wing</option><option>New Wing</option><option>Annexe</option></select></label>
+            <label>Patients ahead<input name="patients_ahead" type="number" min="0" step="1" placeholder="e.g. 12" required></label>
+            <label>Doctors on duty<input name="doctors_on_duty" type="number" min="0" step="1" placeholder="e.g. 4" required></label>
+            <label>Arrival hour <span class="unit">(0–23)</span><input name="arrival_hour" type="number" min="0" max="23" step="1" placeholder="e.g. 11" required></label>
+            <label>Avg. consult time <span class="unit">(min)</span><input name="avg_consult_min" type="number" min="2" step="any" placeholder="e.g. 8" required></label>
+            <label>Lab tests pending <span class="unit">(0–70)</span><input name="lab_tests_pending" type="number" min="0" max="70" step="1" placeholder="e.g. 15" required></label>
+            <label>Travel distance <span class="unit">(km)</span><input name="distance_km" type="number" min="0" step="any" placeholder="e.g. 3.1" required></label>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="submit" type="submit" id="submit">Calculate wait <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="ticket" aria-labelledby="ticket-title">
+        <header><span aria-hidden="true" class="mini-mark">✚</span> OPD WAIT ESTIMATE</header>
+        <div class="ticket-body" aria-live="polite" aria-atomic="true">
+          <h2 id="ticket-title">Estimated wait</h2>
+          <div class="metric"><strong id="wait-value">—</strong><span>min</span></div>
+          <p id="wait-context">Your estimate will appear here.</p>
+        </div>
+        <footer><span class="ticket-clock" aria-hidden="true"></span><span>Actual waits may change as the queue moves.</span></footer>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer wrap">
+    <span>SCSE3040 · G143 · MP007</span>
+    <span>Fictional hospital · Student project</span>
+  </footer>
+</body>
+</html>
